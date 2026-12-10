@@ -17,27 +17,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: pnpm/action-setup@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          version: 10.33.0
+          bun-version: "1.2.15"
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
       - name: Build emitted package
-        run: pnpm run build
+        run: bun run build
       - name: Typecheck
-        run: pnpm run typecheck
+        run: bun run typecheck
       - name: Identity type isolation (positive and negative fixtures)
-        run: pnpm exec tsc --noEmit --strict --skipLibCheck --module nodenext --moduleResolution nodenext --target ES2022 tests/identityIds.types.ts
+        run: bun x tsc --noEmit --strict --skipLibCheck --module nodenext --moduleResolution nodenext --target ES2022 tests/identityIds.types.ts
       - name: Unit tests
-        run: pnpm run test
+        run: bun run test
       - name: Public export resolution and import tests
-        run: pnpm run test:public-exports
+        run: bun run test:public-exports
       - name: Emitted dependency-boundary tests
-        run: pnpm run test:runtime-closures
+        run: bun run test:runtime-closures
       - name: Architecture boundary and clean-room package checks
-        run: pnpm run boundary
+        run: bun run boundary
       - name: Packed tarball consumer tests
-        run: pnpm run test:published
+        run: bun run test:published
       - name: Browser-target bundle test
         run: npx --yes esbuild@0.25.0 tests/fixtures/gutts-browser.mjs --bundle --platform=browser --format=esm --outfile=/tmp/gutts-browser-smoke.js
       - name: Cross-app authentication module browser and Worker bundling
@@ -45,7 +45,7 @@ jobs:
           npx --yes esbuild@0.25.0 tests/fixtures/gutts-crossapp.mjs --bundle --platform=browser --format=esm --outfile=/tmp/gutts-crossapp-browser.js
           npx --yes esbuild@0.25.0 tests/fixtures/gutts-crossapp.mjs --bundle --platform=neutral --format=esm --outfile=/tmp/gutts-crossapp-worker.js
       - name: Cloudflare Workers runtime smoke test
-        run: pnpm run test:workers
+        run: bun run test:workers
       - name: Package archive inspection
         run: npm pack --dry-run
       - name: Whitespace and patch validation

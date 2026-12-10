@@ -40,16 +40,18 @@ jobs:
           node-version: 22
       - name: Update npm CLI for OIDC Trusted Publishing
         run: npm install --global npm@latest
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.2.15"
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
       - name: Build
-        run: pnpm run build
+        run: bun run build
       - name: Typecheck
-        run: pnpm run typecheck
+        run: bun run typecheck
       - name: Test
-        run: pnpm run test
+        run: bun run test
       - name: Inspect package contents
         run: npm pack --dry-run
       - name: Apply Krusbl changeset version and consume release intent
@@ -81,7 +83,7 @@ jobs:
             find .changeset -maxdepth 1 -type f -name '*.md' ! -name README.md -delete
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A package.json pnpm-lock.yaml .changeset
+            git add -A package.json bun.lock .changeset
             git commit -m "chore(release): apply Krusbl changeset [skip ci]"
             git push origin HEAD:main
             echo "changed=true" >> "$GITHUB_OUTPUT"
